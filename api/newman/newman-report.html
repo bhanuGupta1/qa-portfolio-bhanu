@@ -2463,3 +2463,91 @@ switch (clickCount){
             $('#collapse-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').removeClass('collapsed')
             $('#requests-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').addClass('show')
             $('#collapse-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').addClass('show')
+        $('#openAllRequests').html("Collapse Requests");
+        break;
+    case 2:
+            $('#requests-32f7c903-310f-4480-8444-b29df3b05b60').addClass('collapsed')
+            $('#collapse-32f7c903-310f-4480-8444-b29df3b05b60').addClass('collapsed')
+            $('#requests-32f7c903-310f-4480-8444-b29df3b05b60').removeClass('show')
+            $('#collapse-32f7c903-310f-4480-8444-b29df3b05b60').removeClass('show')
+            $('#requests-8303e700-c77a-4340-8c8f-27a2a378443d').addClass('collapsed')
+            $('#collapse-8303e700-c77a-4340-8c8f-27a2a378443d').addClass('collapsed')
+            $('#requests-8303e700-c77a-4340-8c8f-27a2a378443d').removeClass('show')
+            $('#collapse-8303e700-c77a-4340-8c8f-27a2a378443d').removeClass('show')
+            $('#requests-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').addClass('collapsed')
+            $('#collapse-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').addClass('collapsed')
+            $('#requests-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').removeClass('show')
+            $('#collapse-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').removeClass('show')
+            $('#requests-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').addClass('collapsed')
+            $('#collapse-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').addClass('collapsed')
+            $('#requests-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').removeClass('show')
+            $('#collapse-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').removeClass('show')
+            $('#requests-2dbf2568-76ae-4412-a902-cb69d8ec82c5').addClass('collapsed')
+            $('#collapse-2dbf2568-76ae-4412-a902-cb69d8ec82c5').addClass('collapsed')
+            $('#requests-2dbf2568-76ae-4412-a902-cb69d8ec82c5').removeClass('show')
+            $('#collapse-2dbf2568-76ae-4412-a902-cb69d8ec82c5').removeClass('show')
+            $('#requests-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').addClass('collapsed')
+            $('#collapse-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').addClass('collapsed')
+            $('#requests-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').removeClass('show')
+            $('#collapse-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').removeClass('show')
+        $('#openAllRequests').html("Expand Requests");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Skipped Tests -->
+
+<script>
+$('#openAllSkipped').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#skipped-32f7c903-310f-4480-8444-b29df3b05b60').removeClass('collapsed')
+            $('#skipped-collapse-32f7c903-310f-4480-8444-b29df3b05b60').removeClass('collapsed')
+            $('#skipped-32f7c903-310f-4480-8444-b29df3b05b60').addClass('show')
+            $('#skipped-collapse-32f7c903-310f-4480-8444-b29df3b05b60').addClass('show')
+            $('#skipped-8303e700-c77a-4340-8c8f-27a2a378443d').removeClass('collapsed')
+            $('#skipped-collapse-8303e700-c77a-4340-8c8f-27a2a378443d').removeClass('collapsed')
+            $('#skipped-8303e700-c77a-4340-8c8f-27a2a378443d').addClass('show')
+            $('#skipped-collapse-8303e700-c77a-4340-8c8f-27a2a378443d').addClass('show')
+            $('#skipped-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').removeClass('collapsed')
+            $('#skipped-collapse-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').removeClass('collapsed')
+            $('#skipped-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').addClass('show')
+            $('#skipped-collapse-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').addClass('show')
+            $('#skipped-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').removeClass('collapsed')
+            $('#skipped-collapse-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').removeClass('collapsed')
+            $('#skipped-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').addClass('show')
+            $('#skipped-collapse-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').addClass('show')
+            $('#skipped-2dbf2568-76ae-4412-a902-cb69d8ec82c5').removeClass('collapsed')
+            $('#skipped-collapse-2dbf2568-76ae-4412-a902-cb69d8ec82c5').removeClass('collapsed')
+            $('#skipped-2dbf2568-76ae-4412-a902-cb69d8ec82c5').addClass('show')
+            $('#skipped-collapse-2dbf2568-76ae-4412-a902-cb69d8ec82c5').addClass('show')
+            $('#skipped-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').removeClass('collapsed')
+            $('#skipped-collapse-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').removeClass('collapsed')
+            $('#skipped-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').addClass('show')
+            $('#skipped-collapse-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').addClass('show')
+        $('#openAllSkipped').html("Collapse All Skipped Tests");
+        break;
+    case 2:
+            $('#skipped-32f7c903-310f-4480-8444-b29df3b05b60').addClass('collapsed')
+            $('#skipped-collapse-32f7c903-310f-4480-8444-b29df3b05b60').addClass('collapsed')
+            $('#skipped-32f7c903-310f-4480-8444-b29df3b05b60').removeClass('show')
+            $('#skipped-collapse-32f7c903-310f-4480-8444-b29df3b05b60').removeClass('show')
+            $('#skipped-8303e700-c77a-4340-8c8f-27a2a378443d').addClass('collapsed')
+            $('#skipped-collapse-8303e700-c77a-4340-8c8f-27a2a378443d').addClass('collapsed')
+            $('#skipped-8303e700-c77a-4340-8c8f-27a2a378443d').removeClass('show')
+            $('#skipped-collapse-8303e700-c77a-4340-8c8f-27a2a378443d').removeClass('show')
+            $('#skipped-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').addClass('collapsed')
+            $('#skipped-collapse-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').addClass('collapsed')
+            $('#skipped-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').removeClass('show')
+            $('#skipped-collapse-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').removeClass('show')
+            $('#skipped-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').addClass('collapsed')
+            $('#skipped-collapse-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').addClass('collapsed')
+            $('#skipped-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').removeClass('show')
+            $('#skipped-collapse-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').removeClass('show')
+            $('#skipped-2dbf2568-76ae-4412-a902-cb69d8ec82c5').addClass('collapsed')
+            $('#skipped-collapse-2dbf2568-76ae-4412-a902-cb69d8ec82c5').addClass('collapsed')
+            $('#skipped-2dbf2568-76ae-4412-a902-cb69d8ec82c5').removeClass('show')
