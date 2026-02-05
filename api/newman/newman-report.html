@@ -2375,3 +2375,91 @@ body.theme-light code {
 
 <!-- Data Table Configuration -->
 
+<script>
+$(document).ready( function () {
+    $('.datatable').DataTable({
+        "retrieve": true,
+        "paging": false,
+        "info": false,
+        "fixedColumns":   {
+            "heightMatch": 'none'
+        }
+    });
+});
+</script>
+
+<!-- Tooltip Configuration -->
+
+<script>
+$(document).ready(function() {
+    $('[data-toggle="tooltip"]').tooltip({
+        trigger : 'hover'
+    })
+})
+</script>
+
+<!-- Show/Hide The Folders -->
+
+<script>
+$('#openAll').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#folder-e0ba5602-adcf-4d9c-90b4-13fe5fc6e742-iteration-0').removeClass('collapsed')
+            $('#folder-collapse-e0ba5602-adcf-4d9c-90b4-13fe5fc6e742-iteration-0').addClass('show')
+            $('#folder-8a3a54fa-8a98-4057-9d98-db251d17948f-iteration-0').removeClass('collapsed')
+            $('#folder-collapse-8a3a54fa-8a98-4057-9d98-db251d17948f-iteration-0').addClass('show')
+            $('#folder-d8bf7bee-4b04-4ead-80bb-b100a136b24d-iteration-0').removeClass('collapsed')
+            $('#folder-collapse-d8bf7bee-4b04-4ead-80bb-b100a136b24d-iteration-0').addClass('show')
+            $('#folder-e8a86503-a2b6-4a58-8448-ffa060e70c1e-iteration-0').removeClass('collapsed')
+            $('#folder-collapse-e8a86503-a2b6-4a58-8448-ffa060e70c1e-iteration-0').addClass('show')
+        $('#openAll').html("Collapse Folders");
+        break;
+    case 2:
+            $('#folder-e0ba5602-adcf-4d9c-90b4-13fe5fc6e742-iteration-0').addClass('collapsed')
+            $('#folder-collapse-e0ba5602-adcf-4d9c-90b4-13fe5fc6e742-iteration-0').removeClass('show')
+            $('#folder-8a3a54fa-8a98-4057-9d98-db251d17948f-iteration-0').addClass('collapsed')
+            $('#folder-collapse-8a3a54fa-8a98-4057-9d98-db251d17948f-iteration-0').removeClass('show')
+            $('#folder-d8bf7bee-4b04-4ead-80bb-b100a136b24d-iteration-0').addClass('collapsed')
+            $('#folder-collapse-d8bf7bee-4b04-4ead-80bb-b100a136b24d-iteration-0').removeClass('show')
+            $('#folder-e8a86503-a2b6-4a58-8448-ffa060e70c1e-iteration-0').addClass('collapsed')
+            $('#folder-collapse-e8a86503-a2b6-4a58-8448-ffa060e70c1e-iteration-0').removeClass('show')
+        $('#openAll').html("Expand Folders");
+        break;
+}
+clickCount = clickCount > 1 ? 1 : ++clickCount;
+$(this).data("clickCount", clickCount)
+})
+</script>
+
+<!-- Show/Hide The Requests -->
+
+<script>
+$('#openAllRequests').on('click', function(e) {
+let clickCount = $(this).data("clickCount") || 1
+switch (clickCount){
+    case 1:
+            $('#requests-32f7c903-310f-4480-8444-b29df3b05b60').removeClass('collapsed')
+            $('#collapse-32f7c903-310f-4480-8444-b29df3b05b60').removeClass('collapsed')
+            $('#requests-32f7c903-310f-4480-8444-b29df3b05b60').addClass('show')
+            $('#collapse-32f7c903-310f-4480-8444-b29df3b05b60').addClass('show')
+            $('#requests-8303e700-c77a-4340-8c8f-27a2a378443d').removeClass('collapsed')
+            $('#collapse-8303e700-c77a-4340-8c8f-27a2a378443d').removeClass('collapsed')
+            $('#requests-8303e700-c77a-4340-8c8f-27a2a378443d').addClass('show')
+            $('#collapse-8303e700-c77a-4340-8c8f-27a2a378443d').addClass('show')
+            $('#requests-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').removeClass('collapsed')
+            $('#collapse-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').removeClass('collapsed')
+            $('#requests-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').addClass('show')
+            $('#collapse-2f73ede0-01f7-418e-a2b5-0e310e16cd9b').addClass('show')
+            $('#requests-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').removeClass('collapsed')
+            $('#collapse-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').removeClass('collapsed')
+            $('#requests-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').addClass('show')
+            $('#collapse-fac13fcd-6e90-432a-a48a-d8aa5643f0eb').addClass('show')
+            $('#requests-2dbf2568-76ae-4412-a902-cb69d8ec82c5').removeClass('collapsed')
+            $('#collapse-2dbf2568-76ae-4412-a902-cb69d8ec82c5').removeClass('collapsed')
+            $('#requests-2dbf2568-76ae-4412-a902-cb69d8ec82c5').addClass('show')
+            $('#collapse-2dbf2568-76ae-4412-a902-cb69d8ec82c5').addClass('show')
+            $('#requests-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').removeClass('collapsed')
+            $('#collapse-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').removeClass('collapsed')
+            $('#requests-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').addClass('show')
+            $('#collapse-3b2f0ee7-bb9b-4248-8b1a-d41ecfcffec9').addClass('show')
