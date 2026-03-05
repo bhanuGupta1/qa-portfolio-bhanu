@@ -1,25 +1,51 @@
-# QA Portfolio — Bhanu
+# QA Engineering Portfolio — Bhanu Gupta
 
-Hands-on QA practice across:
-1) Manual web testing (SEEK — public NZ website)
-2) API testing automation (DummyJSON — Postman + Newman)
-
+Hands-on QA portfolio built during my Bachelor of IT at Otago Polytechnic, New Zealand. Demonstrates manual testing, API testing, and test automation skills across real-world applications.
 
 ---
 
-## 1) Manual Web Testing — SEEK (Guest User)
-Focus: guest experience, sign-in gating behaviour, usability, and accessibility checks.
+## What's Inside
 
-Folder: manual/
+### 1. Manual Web Testing — SEEK (NZ)
+Exploratory and structured testing of [SEEK New Zealand](https://www.seek.co.nz) as a guest user, focused on usability, authentication gating behaviour, and accessibility.
 
-Key deliverables:
-- Test Plan
-- Executed Test Cases
-- Findings / Bug Reports (severity + impact + evidence)
-- Test Summary Report
-- Risk Matrix
-- Requirements Traceability Matrix (RTM)
-- Accessibility Checks
+**Includes:** Test Plan, 14 Executed Test Cases, 6 Bug Reports (with severity, impact, and evidence), Risk Matrix, RTM, Accessibility Checks, Test Summary Report
+
+**Folder:** [`manual/`](./manual)
+
+---
+
+### 2. API Testing — DummyJSON (Postman + Newman)
+Automated API testing using Postman collections and Newman CLI, covering authentication, user and product endpoints, protected routes, and negative scenarios.
+
+**Includes:** Test Plan, 9 Test Cases (positive + negative), Newman HTML Report, Evidence Screenshots
+
+**Folder:** [`api/`](./api)
+
+---
+
+### 3. Automation — Cypress E2E Framework
+
+#### Phase 1: Learning (example.cypress.io)
+My first Cypress tests — 2 basic smoke tests covering page navigation and content validation on the official Cypress demo site. These taught me Cypress fundamentals: `cy.visit()`, `cy.get()`, URL assertions, and headless CLI execution.
+
+**Preserved in:** [`automation/cypress-framework/cypress/e2e/old-demo/`](./automation/cypress-framework/cypress/e2e/old-demo)
+
+#### Phase 2: Full Framework (Sauce Demo)
+Complete E2E automation framework built against [Sauce Demo](https://www.saucedemo.com), a real e-commerce app with login, products, cart, and checkout.
+
+**24 test cases** across 5 spec files:
+
+| Spec | Tests | Coverage |
+|------|-------|----------|
+| `login.cy.js` | 5 | Valid login, locked user, invalid creds, empty fields |
+| `inventory.cy.js` | 3 | Product count, names/prices, logout |
+| `cart.cy.js` | 6 | Add/remove items, cart verification, continue shopping |
+| `checkout.cy.js` | 6 | Happy path, missing fields, cancel, post-purchase |
+| `sorting.cy.js` | 4 | Name A-Z/Z-A, price low-high/high-low |
+
+**Framework features:**
+
 - Known Limitations
 
 ---
