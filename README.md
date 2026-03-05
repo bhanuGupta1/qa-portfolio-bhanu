@@ -46,26 +46,50 @@ Complete E2E automation framework built against [Sauce Demo](https://www.saucede
 
 **Framework features:**
 
-- Known Limitations
+- Page Object Model — `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutPage`
+- Custom commands — `cy.login()`, `cy.loginAs()`, `cy.addToCart()`, `cy.verifyCartCount()`
+- Data-driven fixtures — 6 user types, full product data with expected sort orders
+- Screenshot on failure
+- GitHub Actions CI/CD pipeline
+
+**Folder:** [`automation/cypress-framework/`](./automation/cypress-framework)
 
 ---
 
-## 2) API Testing — DummyJSON (Postman + Newman)
-Focus: automated API checks + reporting using Postman collections and Newman.
+## How to Run the Cypress Tests
 
-Folder: api/
+```bash
+# Clone the repo
+git clone https://github.com/bhanuGupta1/qa-portfolio-bhanu.git
+cd qa-portfolio-bhanu/automation/cypress-framework
 
-Key deliverables:
-- API Test Plan
-- Executed API Test Cases (positive + negative)
-- Findings (including test setup issues vs product behaviour)
-- Newman HTML report output
-- Evidence screenshots
+# Install dependencies
+npm install
+
+# Run all tests headless
+npm test
+
+# Open Cypress UI (interactive)
+npm run cy:open
+```
 
 ---
 
-## Tools Used
-- Manual testing (web)
-- Postman (collections + environments)
-- Newman CLI + HTML report (htmlextra)
-- Git + GitHub
+## Tools & Technologies
+
+- **Manual Testing** — SEEK (NZ), structured test design, risk-based testing
+- **API Testing** — Postman, Newman CLI, htmlextra reporter
+- **Automation** — Cypress 15.x, JavaScript, Page Object Model
+- **CI/CD** — GitHub Actions
+- **Version Control** — Git, GitHub
+
+---
+
+## About Me
+
+I'm Bhanu Gupta, a final-year Bachelor of IT student at Otago Polytechnic International Campus, New Zealand. I'm building this portfolio to demonstrate practical QA and IT skills through hands-on projects, not just theory.
+
+This portfolio is a work in progress — more sections covering Playwright, Selenium, networking, Linux, and security testing are planned.
+
+- **GitHub:** [github.com/bhanuGupta1](https://github.com/bhanuGupta1)
+- **Email:** bhanugupta2001@gmail.com
