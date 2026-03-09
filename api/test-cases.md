@@ -147,6 +147,29 @@
   - Response contains `message` field
 - Expected: 401 Unauthorized
 
-**API-TC-09: GET protected endpoint with token**
-- Steps: GET protected route with Authorization header from env token
-- Expected: 200 OK and valid response
+**API-TC-17: GET /auth/me with valid token**
+- Endpoint: GET /auth/me (Authorization: Bearer {{token}})
+- Assertions:
+  - Status 200
+  - Response contains `id`, `username`, `email`
+  - `username` matches "emilys" (the logged-in user)
+- Expected: 200 OK with authenticated user data
+
+**API-TC-18: GET /auth/me with invalid token (negative)**
+- Endpoint: GET /auth/me (Authorization: Bearer fake_expired_token_12345)
+- Assertions:
+  - Status 401
+  - Response contains `message` field
+- Expected: 401 Unauthorized
+
+---
+
+## Summary
+
+| Category | Test Cases | Assertions |
+|----------|-----------|------------|
+| A - Auth | TC-01 to TC-03 | 8 |
+| B - Users | TC-04 to TC-07 | 10 |
+| C - Products (CRUD) | TC-08 to TC-15 | 22 |
+| D - Protected (Chained Auth) | TC-16 to TC-18 | 7 |
+| **Total** | **18** | **47** |
