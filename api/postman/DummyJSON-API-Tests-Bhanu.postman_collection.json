@@ -190,11 +190,40 @@
               }
             }
           ]
+        },
+        {
+          "name": "GET Users with Limit and Skip (Pagination)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/users?limit=5&skip=10", "host": ["{{baseUrl}}"], "path": ["users"], "query": [{ "key": "limit", "value": "5" }, { "key": "skip", "value": "10" }] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returned users count matches limit', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.users.length).to.eql(5);",
+                  "});",
+                  "",
+                  "pm.test('Skip parameter is reflected', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.skip).to.eql(10);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
     {
-      "name": "C - Products",
+      "name": "C - Products (CRUD)",
       "item": [
         {
           "name": "GET Products",
