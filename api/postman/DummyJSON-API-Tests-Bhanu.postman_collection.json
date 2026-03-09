@@ -256,6 +256,79 @@
               }
             }
           ]
+        },
+        {
+          "name": "GET Single Product - Schema Validation",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/products/1", "host": ["{{baseUrl}}"], "path": ["products", "1"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Product schema has required fields', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('id');",
+                  "  pm.expect(json).to.have.property('title');",
+                  "  pm.expect(json).to.have.property('description');",
+                  "  pm.expect(json).to.have.property('price');",
+                  "  pm.expect(json).to.have.property('category');",
+                  "  pm.expect(json).to.have.property('brand');",
+                  "  pm.expect(json).to.have.property('rating');",
+                  "});",
+                  "",
+                  "pm.test('Price is a positive number', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.price).to.be.a('number');",
+                  "  pm.expect(json.price).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test('Rating is between 0 and 5', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.rating).to.be.at.least(0);",
+                  "  pm.expect(json.rating).to.be.at.most(5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST Add Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/products/add", "host": ["{{baseUrl}}"], "path": ["products", "add"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Test Product by Bhanu\",\n  \"description\": \"A test product created for API testing\",\n  \"price\": 49.99,\n  \"category\": \"testing\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201 for product creation', () => {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response contains product id', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('id');",
+                  "});",
+                  "",
+                  "pm.test('Response reflects submitted data', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.title).to.eql('Test Product by Bhanu');",
+                  "  pm.expect(json.price).to.eql(49.99);",
+                  "  pm.expect(json.category).to.eql('testing');",
         }
       ]
     },
