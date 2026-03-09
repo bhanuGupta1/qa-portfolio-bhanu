@@ -329,6 +329,80 @@
                   "  pm.expect(json.title).to.eql('Test Product by Bhanu');",
                   "  pm.expect(json.price).to.eql(49.99);",
                   "  pm.expect(json.category).to.eql('testing');",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{baseUrl}}/products/1", "host": ["{{baseUrl}}"], "path": ["products", "1"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Product Title\",\n  \"price\": 99.99\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 for product update', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Updated fields are reflected', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.title).to.eql('Updated Product Title');",
+                  "  pm.expect(json.price).to.eql(99.99);",
+                  "});",
+                  "",
+                  "pm.test('Product id is preserved after update', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.id).to.eql(1);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE Product",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/products/1", "host": ["{{baseUrl}}"], "path": ["products", "1"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200 for product deletion', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains deleted product data', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('id');",
+                  "  pm.expect(json).to.have.property('title');",
+                  "});",
+                  "",
+                  "pm.test('Deleted flag is present', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('isDeleted');",
+                  "  pm.expect(json.isDeleted).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Search Products",
         }
       ]
     },
