@@ -403,11 +403,84 @@
         },
         {
           "name": "GET Search Products",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/products/search?q=phone", "host": ["{{baseUrl}}"], "path": ["products", "search"], "query": [{ "key": "q", "value": "phone" }] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Search returns products array', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json).to.have.property('products');",
+                  "  pm.expect(json.products).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Search results are not empty', () => {",
+                  "  const json = pm.response.json();",
+                  "  pm.expect(json.products.length).to.be.above(0);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Products Sorted by Price",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/products?sortBy=price&order=asc&limit=5", "host": ["{{baseUrl}}"], "path": ["products"], "query": [{ "key": "sortBy", "value": "price" }, { "key": "order", "value": "asc" }, { "key": "limit", "value": "5" }] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Products are sorted by price ascending', () => {",
+                  "  const json = pm.response.json();",
+                  "  const prices = json.products.map(p => p.price);",
+                  "  for (let i = 1; i < prices.length; i++) {",
+                  "    pm.expect(prices[i]).to.be.at.least(prices[i - 1]);",
+                  "  }",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Product (Invalid ID - 404)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/products/99999", "host": ["{{baseUrl}}"], "path": ["products", "99999"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 404 for non-existent product', () => {",
+                  "  pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
     {
-      "name": "D - Protected Endpoint",
+      "name": "D - Protected Endpoint (Chained Auth)",
       "item": [
         {
           "name": "GET Authenticated User (No Token)",
