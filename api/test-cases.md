@@ -78,8 +78,73 @@
   - First product has `title` and `price`
 - Expected: 200 OK with products array
 
-**API-TC-08: GET protected endpoint without token**
-- Steps: GET protected route without Authorization header
+**API-TC-09: GET single product - schema validation**
+- Endpoint: GET /products/1
+- Assertions:
+  - Status 200
+  - Product has required fields: id, title, description, price, category, brand, rating
+  - Price is a positive number (> 0)
+  - Rating is between 0 and 5
+- Expected: 200 OK with valid product schema
+
+**API-TC-10: POST add product (create)**
+- Endpoint: POST /products/add
+- Body: `{ "title": "Test Product by Bhanu", "description": "A test product created for API testing", "price": 49.99, "category": "testing" }`
+- Assertions:
+  - Status 201
+  - Response contains `id` (new product ID)
+  - Response reflects submitted title, price, category
+- Expected: 201 Created with echoed product data
+
+**API-TC-11: PUT update product**
+- Endpoint: PUT /products/1
+- Body: `{ "title": "Updated Product Title", "price": 99.99 }`
+- Assertions:
+  - Status 200
+  - Updated `title` and `price` reflected in response
+  - Product `id` is preserved (still 1)
+- Expected: 200 OK with updated fields
+
+**API-TC-12: DELETE product**
+- Endpoint: DELETE /products/1
+- Assertions:
+  - Status 200
+  - Response contains `id` and `title` of deleted product
+  - `isDeleted` flag is true
+- Expected: 200 OK with deletion confirmation
+
+**API-TC-13: GET search products**
+- Endpoint: GET /products/search?q=phone
+- Assertions:
+  - Status 200
+  - Response contains `products` array
+  - Search results are not empty
+- Expected: 200 OK with matching products
+
+**API-TC-14: GET products sorted by price**
+- Endpoint: GET /products?sortBy=price&order=asc&limit=5
+- Assertions:
+  - Status 200
+  - Products are sorted by price in ascending order (each price >= previous)
+- Expected: 200 OK with correctly sorted results
+
+**API-TC-15: GET product with invalid ID (negative)**
+- Endpoint: GET /products/99999
+- Assertions:
+  - Status 404
+- Expected: 404 Not Found
+
+---
+
+## D) Protected Endpoint (Chained Auth)
+
+> These tests depend on API-TC-01 running first to store the token.
+
+**API-TC-16: GET /auth/me without token (negative)**
+- Endpoint: GET /auth/me (no Authorization header)
+- Assertions:
+  - Status 401
+  - Response contains `message` field
 - Expected: 401 Unauthorized
 
 **API-TC-09: GET protected endpoint with token**
