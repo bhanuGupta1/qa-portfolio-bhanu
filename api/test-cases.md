@@ -1,43 +1,82 @@
-# Test Cases — DummyJSON API (Executed)
+# Test Cases — DummyJSON API
+
 > Note: Negative test cases PASS when the API returns the expected error response.
 
+---
 
 ## A) Auth
 
-**API-TC-01: Login (valid) returns token**
-- Steps: Send POST login with valid credentials (from env)
-- Expected: 200 OK, token returned
-- Evidence: api/evidence/SS-01-postman-run-summary.png
+**API-TC-01: Login with valid credentials**
+- Endpoint: POST /auth/login
+- Body: `{ "username": "emilys", "password": "emilyspass" }`
+- Assertions:
+  - Status 200
+  - Response contains `accessToken` (string, not empty)
+  - Token stored in environment variable
+  - Response contains `username`, `email`, `firstName`
+- Expected: 200 OK, token returned and stored for chained requests
 
-**API-TC-02: Login (invalid) returns error**
-- Steps: Send POST login with invalid credentials
-- Expected: 400/401 with clear error message
+**API-TC-02: Login with invalid credentials (negative)**
+- Endpoint: POST /auth/login
+- Body: `{ "username": "invalid_user_123", "password": "wrong_password" }`
+- Assertions:
+  - Status 400
+  - Response contains `message` field
+- Expected: 400 Bad Request with error message
+
+**API-TC-03: Login with empty body (negative)**
+- Endpoint: POST /auth/login
+- Body: `{}`
+- Assertions:
+  - Status 400
+  - Response contains `message` field
+- Expected: 400 Bad Request with error message
+
+---
 
 ## B) Users
 
-**API-TC-03: GET all users**
-- Steps: GET /users
-- Expected: 200 OK, users array exists
+**API-TC-04: GET all users**
+- Endpoint: GET /users
+- Assertions:
+  - Status 200
+  - Response contains `users` array
+  - Response time < 1200ms
+- Expected: 200 OK with users array
 
-**API-TC-04: GET single user (valid id)**
-- Steps: GET /users/{id}
-- Expected: 200 OK, correct user object
+**API-TC-05: GET single user (valid ID)**
+- Endpoint: GET /users/{{validUserId}}
+- Assertions:
+  - Status 200
+  - Response contains `id` and `email`
+  - Returned `id` matches requested `validUserId`
+- Expected: 200 OK with correct user object
 
-**API-TC-05: GET single user (invalid id)**
-- Steps: GET /users/999999
+**API-TC-06: GET single user (invalid ID - negative)**
+- Endpoint: GET /users/{{invalidUserId}}
+- Assertions:
+  - Status 404
 - Expected: 404 Not Found
 
-## C) Products
+**API-TC-07: GET users with pagination (limit and skip)**
+- Endpoint: GET /users?limit=5&skip=10
+- Assertions:
+  - Status 200
+  - Returned users count equals 5 (matches limit)
+  - `skip` value in response equals 10
+- Expected: 200 OK with paginated results
 
-**API-TC-06: GET products**
-- Steps: GET /products
-- Expected: 200 OK, products array exists
+---
 
-**API-TC-07: Product schema contains required fields**
-- Steps: Validate fields like id/title/price exist on first item
-- Expected: Field presence checks pass
+## C) Products (CRUD)
 
-## D) Protected endpoint behaviour
+**API-TC-08: GET all products**
+- Endpoint: GET /products
+- Assertions:
+  - Status 200
+  - Response contains `products` array
+  - First product has `title` and `price`
+- Expected: 200 OK with products array
 
 **API-TC-08: GET protected endpoint without token**
 - Steps: GET protected route without Authorization header
