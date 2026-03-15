@@ -1728,72 +1728,8 @@ body.theme-light code {
                                                     <td class="text-wrap">cloudflare</td>
                                                 </tr>
                                                 <tr>
-                                                    <td class="text-nowrap">x-ratelimit-limit</td>
-                                                    <td class="text-wrap">100</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">x-ratelimit-remaining</td>
-                                                    <td class="text-wrap">98</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">x-ratelimit-reset</td>
-                                                    <td class="text-wrap">1769759384</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">x-dns-prefetch-control</td>
-                                                    <td class="text-wrap">off</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">x-frame-options</td>
-                                                    <td class="text-wrap">SAMEORIGIN</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">strict-transport-security</td>
-                                                    <td class="text-wrap">max-age&#x3D;15552000; includeSubDomains</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">x-download-options</td>
-                                                    <td class="text-wrap">noopen</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">x-content-type-options</td>
-                                                    <td class="text-wrap">nosniff</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">x-xss-protection</td>
-                                                    <td class="text-wrap">1; mode&#x3D;block</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">access-control-allow-origin</td>
-                                                    <td class="text-wrap">*</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">etag</td>
-                                                    <td class="text-wrap">W/&quot;2c-+VXKYpUXwk1H4KjXRCCCO/wXDBY&quot;</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">vary</td>
-                                                    <td class="text-wrap">Accept-Encoding</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">cf-cache-status</td>
-                                                    <td class="text-wrap">DYNAMIC</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">Nel</td>
-                                                    <td class="text-wrap">{&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;success_fraction&quot;:0.0,&quot;max_age&quot;:604800}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">Report-To</td>
-                                                    <td class="text-wrap">{&quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800,&quot;endpoints&quot;:[{&quot;url&quot;:&quot;https://a.nel.cloudflare.com/report/v4?s&#x3D;ignK%2FKkCgTlERh8kL11KdYEnPJXbyJ%2FDMnUKm%2FkmAhG4hWONYtslRmrczyXPYNY7wYvLU%2FrxOmBkcBj99GgFj1KVe5lgbfy2TEiX&quot;}]}</td>
-                                                </tr>
-                                                <tr>
-                                                    <td class="text-nowrap">Content-Encoding</td>
-                                                    <td class="text-wrap">br</td>
-                                                </tr>
-                                                <tr>
                                                     <td class="text-nowrap">CF-RAY</td>
-                                                    <td class="text-wrap">9c5f5fc33920d9af-AKL</td>
+                                                    <td class="text-wrap">9dcd1f73485ed992-AKL</td>
                                                 </tr>
                                             </tbody>
                                         </table>
@@ -1810,10 +1746,10 @@ body.theme-light code {
                                 <div class="card-body">
                                     <h5 class="card-title text-uppercase text-white text-center bg-info">Response Body</h5>
                                         <div class="dyn-height">
-                                                <pre><code id="copyText-92870051-cf35-4b10-b107-a274afeb55a7" class="prettyPrint">{&quot;message&quot;:&quot;User with id &#x27;99999&#x27; not found&quot;}</code></pre>
+                                                <pre><code id="copyText-35f01c16-6519-44fc-bff1-a2b2346f4ca2" class="prettyPrint">{&quot;message&quot;:&quot;Invalid credentials&quot;}</code></pre>
                                         </div>
                                         <div class="card-footer">
-                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-92870051-cf35-4b10-b107-a274afeb55a7">Copy to Clipboard</button>
+                                            <button class="btn btn-outline-secondary btn-sm copyButton" type="button" data-clipboard-action="copy" data-clipboard-target="#copyText-35f01c16-6519-44fc-bff1-a2b2346f4ca2">Copy to Clipboard</button>
                                         </div>
                                 </div>
                             </div>
@@ -1829,7 +1765,13 @@ body.theme-light code {
                                         <thead><tr class="text-center"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th></tr></thead>
                                             <tbody>
                                                 <tr >
-                                                    <td >Status 404</td>
+                                                    <td >Status is 400 for invalid login</td>
+                                                    <td class="text-center bg-success">1</td>
+                                                    <td class="text-center ">0</td>
+                                                    <td class="text-center ">0</td>
+                                                </tr>
+                                                <tr >
+                                                    <td >Error message exists</td>
                                                     <td class="text-center bg-success">1</td>
                                                     <td class="text-center ">0</td>
                                                     <td class="text-center ">0</td>
@@ -1838,7 +1780,7 @@ body.theme-light code {
                                             <tfoot>
                                                 <tr class="bg-light">
                                                     <td><strong>Total</strong></td>
-                                                    <td class="text-center">1</td>
+                                                    <td class="text-center">2</td>
                                                     <td class="text-center">0</td>
                                                     <td class="text-center">0</td>
                                                 </tr>
@@ -1872,15 +1814,7 @@ body.theme-light code {
                 </div>
             </div>
             </div>
-        </div>
-        <div class="alert alert-dark text-uppercase text-center iteration-0">
-        <a data-toggle="collapse" href="#" data-target="#folder-collapse-d8bf7bee-4b04-4ead-80bb-b100a136b24d-iteration-0" aria-expanded="false" aria-controls="collapse" id="folder-d8bf7bee-4b04-4ead-80bb-b100a136b24d-iteration-0" class="collapsed text-dark z-block">
-        <i class="fas fa-info-circle float-left resultsInfoPass" ></i>
-            C - Products - 1 Request in the folder<i class="float-lg-right fa fa-chevron-down" style="padding-top: 5px;"></i>
-        </a>
-        </div>
-        <div id="folder-collapse-d8bf7bee-4b04-4ead-80bb-b100a136b24d-iteration-0" class="collapse" aria-labelledby="folder-d8bf7bee-4b04-4ead-80bb-b100a136b24d">
-            <div id="folder-2dbf2568-76ae-4412-a902-cb69d8ec82c5" class="card-deck iteration-0">
+            <div id="folder-ba520134-fdf6-4dd9-9e52-a672f2173541" class="card-deck iteration-0">
             <div class="row iteration-0">
                 <div class="col-sm-12 mb-3 iteration-0">
                 <div class="card iteration-0">
